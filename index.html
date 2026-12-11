@@ -6,6 +6,7 @@
 <title>La Pepitería · Los mejores pepitos de Chile</title>
 <meta name="description" content="Pepitos, hamburguesas y pizzas. Pide en línea para retiro o delivery. Santa Rosa 1975, Santiago.">
 <link rel="icon" href="img/logo.png">
+<link rel="preload" href="catalogo.json" as="fetch" crossorigin>
 <style>
 :root { --negro:#090909; --amarillo:#f8e71c; --fondo:#f6f4ee; --tinta:#1b1b1b; --gris:#6b6b6b; --radio:14px; }
 * { box-sizing:border-box; }
@@ -31,16 +32,35 @@ button { cursor:pointer; }
 
 main { max-width:1100px; margin:auto; padding:1rem 1rem 6rem; }
 #aviso { padding:1rem; border-radius:var(--radio); background:#fff; border-left:6px solid var(--amarillo); margin-bottom:1rem; }
-section h2 { margin:1.6rem 0 .8rem; font-size:1.35rem; }
-.rejilla { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1rem; }
-.tarjeta { background:#fff; border-radius:var(--radio); overflow:hidden; display:flex; box-shadow:0 1px 4px #0001; }
-.tarjeta img, .sinfoto { width:120px; height:auto; min-height:120px; align-self:stretch; object-fit:cover; flex:none; background:#eee; }
-.tarjeta div { padding:.7rem .8rem; display:flex; flex-direction:column; flex:1; min-width:0; }
-.tarjeta h3 { margin:0; font-size:1rem; }
-.tarjeta p { margin:.25rem 0 .5rem; color:var(--gris); font-size:.85rem; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
-.pie { margin-top:auto; display:flex; align-items:center; justify-content:space-between; gap:.5rem; flex-wrap:wrap; }
-.precio { font-weight:700; }
-s { color:var(--gris); font-weight:400; font-size:.85rem; margin-left:.3rem; }
+section h2 { margin:2rem 0 1rem; font-size:1.6rem; }
+section h2::after { content:""; display:block; width:3rem; height:4px; border-radius:2px; background:var(--amarillo); margin-top:.3rem; }
+.rejilla { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:1.1rem; }
+.tarjeta { background:#fff; border-radius:18px; overflow:hidden; display:flex; flex-direction:column; cursor:pointer;
+  box-shadow:0 2px 10px #0000000f; opacity:0; transform:translateY(28px) scale(.96);
+  transition:opacity .45s ease, transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .2s; }
+.tarjeta.visto { opacity:1; transform:none; }
+.tarjeta.visto:hover { transform:translateY(-5px); box-shadow:0 12px 26px #0003; }
+.foto { position:relative; overflow:hidden; background:var(--negro); }
+.foto img { display:block; width:100%; height:auto; aspect-ratio:1; object-fit:cover; transition:transform .5s; }
+.tarjeta:hover .foto img { transform:scale(1.07); }
+.oferta { position:absolute; top:.6rem; left:.6rem; background:var(--amarillo); color:var(--negro); padding:.15rem .55rem; border-radius:999px; font-size:.85rem; }
+.info { padding:.75rem .85rem .85rem; display:flex; flex-direction:column; flex:1; }
+.tarjeta h3 { margin:0; font-size:1.02rem; line-height:1.25; }
+.titulo { all:unset; cursor:pointer; }
+.titulo:focus-visible { outline:3px solid #1a73e8; outline-offset:2px; }
+.tarjeta p { margin:.3rem 0 .6rem; color:var(--gris); font-size:.84rem; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.pie { margin-top:auto; display:flex; align-items:center; justify-content:space-between; gap:.5rem; }
+.precio { font-weight:800; font-size:1.1rem; }
+.mas { width:2.5rem; height:2.5rem; padding:0; font-size:1.5rem; line-height:1; flex:none; transition:transform .15s; }
+.mas:active { transform:scale(.85); }
+#categorias a[aria-current] { background:var(--amarillo); border-color:var(--amarillo); color:var(--negro); font-weight:700; }
+#p-foto { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; }
+dialog .cerrar { background:#fff; border-radius:50%; z-index:1; }
+dialog[open] { animation:abrir .22s ease; }
+@keyframes abrir { from { opacity:0; transform:scale(.94); } }
+@media (max-width:520px) { .rejilla { grid-template-columns:1fr 1fr; gap:.7rem; } .tarjeta p { display:none; } }
+@media (prefers-reduced-motion:reduce) { .tarjeta, .tarjeta.visto:hover, .foto img, dialog[open] { transition:none; animation:none; transform:none !important; opacity:1; } }
+s { display:block; color:var(--gris); font-weight:400; font-size:.8rem; line-height:1; }
 .boton { background:var(--amarillo); color:var(--negro); border:0; border-radius:999px; padding:.45rem .95rem; font-weight:700; }
 .boton:hover { filter:brightness(.93); }
 .boton:disabled { opacity:.5; cursor:wait; }
@@ -102,6 +122,7 @@ footer a { color:var(--amarillo); }
 <button id="abrir" class="boton" hidden></button>
 
 <dialog id="producto" aria-labelledby="p-nombre">
+  <img id="p-foto" alt="" width="400" height="250">
   <form method="dialog">
     <button type="button" class="cerrar" aria-label="Cerrar" onclick="producto.close('')">×</button>
     <h2 id="p-nombre"></h2>
@@ -159,19 +180,47 @@ function pintarCarta(catalogo) {
     .map(c => ({ ...c, productos: c.productos.filter(p => !p.dias || p.dias.includes(hoy)) }))
     .filter(c => c.productos.length);
   $('categorias').innerHTML = visibles.map((c, i) => `<a href="#cat${i}">${esc(c.nombre)}</a>`).join('');
+  let n = 0;   // las primeras fotos se piden ya; el resto, al acercarse
   $('carta').innerHTML = visibles.map((c, i) => `
     <section id="cat${i}"><h2>${esc(c.nombre)}</h2><div class="rejilla">${c.productos.map(p => `
-      <article class="tarjeta" data-texto="${esc((p.nombre + ' ' + p.desc).toLowerCase())}">
-        ${p.foto ? `<img src="${esc(p.foto)}" alt="" loading="lazy" width="120" height="120">` : '<span class="sinfoto"></span>'}
-        <div><h3>${esc(p.nombre)}</h3><p>${esc(p.desc)}</p>
+      <article class="tarjeta" data-ver="${p.id}" data-texto="${esc((p.nombre + ' ' + p.desc).toLowerCase())}">
+        <div class="foto"><img src="${esc(p.foto || 'img/logo.png')}" alt="" width="400" height="400" ${n++ < 4 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
+          ${p.antes ? `<b class="oferta">−${Math.round(100 - 100 * p.precio / p.antes)}%</b>` : ''}</div>
+        <div class="info"><h3><button class="titulo">${esc(p.nombre)}</button></h3><p>${esc(p.desc)}</p>
           <span class="pie"><span class="precio">${plata(p.precio)}${p.antes ? `<s>${plata(p.antes)}</s>` : ''}</span>
-          <button class="boton" data-id="${p.id}" aria-label="Agregar ${esc(p.nombre)}">Agregar</button></span>
+          <button class="boton mas" data-id="${p.id}" aria-label="Agregar ${esc(p.nombre)}">+</button></span>
         </div>
       </article>`).join('')}</div></section>`).join('');
+  animar();
+}
+
+function animar() {
+  const tarjetas = document.querySelectorAll('.tarjeta');
+  if (!window.IntersectionObserver) return tarjetas.forEach(t => t.classList.add('visto'));
+  // cada tarjeta aparece al entrar en pantalla, en cascada con las que entran junto a ella
+  const ver = new IntersectionObserver(entradas => {
+    entradas.filter(e => e.isIntersecting).forEach((e, i) => {
+      e.target.style.transitionDelay = i * 60 + 'ms';
+      e.target.classList.add('visto');
+      e.target.addEventListener('transitionend', () => e.target.style.transitionDelay = '', { once: true });
+      ver.unobserve(e.target);
+    });
+  }, { rootMargin: '0px 0px -40px 0px' });
+  tarjetas.forEach(t => ver.observe(t));
+  // la categoría que se está viendo queda marcada arriba
+  const marcar = new IntersectionObserver(entradas => entradas.filter(e => e.isIntersecting).forEach(e => {
+    document.querySelectorAll('#categorias a').forEach(a => {
+      const esta = a.hash === '#' + e.target.id;
+      a.toggleAttribute('aria-current', esta);
+      if (esta) $('categorias').scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' });
+    });
+  }), { rootMargin: '-30% 0px -65% 0px' });
+  document.querySelectorAll('#carta section').forEach(s => marcar.observe(s));
 }
 
 function abrirProducto(p) {
-  actual = p;
+  actual = p = { opciones: [], ...p };
+  $('p-foto').src = p.foto || 'img/logo.png';
   $('p-nombre').textContent = p.nombre;
   $('p-desc').textContent = p.desc;
   $('p-error').textContent = '';
@@ -245,10 +294,10 @@ function pintarCarrito() {
 
 // ── eventos ──
 $('carta').addEventListener('click', e => {
-  const id = Number(e.target.dataset.id);
-  if (!id) return;
-  const p = productos[id];
-  if (p.opciones) abrirProducto(p); else agregar(id);
+  const p = productos[e.target.closest('.tarjeta')?.dataset.ver];
+  if (!p) return;
+  // el «+» agrega directo si no hay nada que elegir; el resto de la tarjeta abre la vista rápida
+  if (e.target.dataset.id && !p.opciones) agregar(p.id); else abrirProducto(p);
 });
 
 $('buscar').addEventListener('input', e => {
