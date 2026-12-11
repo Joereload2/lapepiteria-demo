@@ -1,0 +1,1300 @@
+{
+ "negocio": {
+  "nombre": "La Pepitería",
+  "lema": "Los mejores pepitos de Chile",
+  "direccion": "Santa Rosa 1975, Santiago",
+  "telefono": "+56987499807",
+  "email": "lapepiteria73@gmail.com",
+  "instagram": "https://www.instagram.com/lapepiteriachile/",
+  "horario": "Todos los días de 15:00 a 23:00",
+  "despacho": 2200
+ },
+ "categorias": [
+  {
+   "nombre": "Promos del dia",
+   "productos": [
+    {
+     "id": 147,
+     "nombre": "Promo del dia Pepi Qatar",
+     "desc": "30cm de pan🥖, 150gr de Lomito(Filete), 150gr de Pollo, ketchup, mayo, Parmesano, Salsa secreta(Receta de la casa) y papas encima.  Acompañado con Nestea",
+     "precio": 10991,
+     "foto": "img/147.jpg",
+     "antes": 13990,
+     "dias": [
+      "monday"
+     ]
+    },
+    {
+     "id": 148,
+     "nombre": "Promo del Dia Pepi Medellin(Pollo)",
+     "desc": "30cm de pan🥖, 300gr de Pollo, Maíz, Tocino, Queso Mozarella, Salsas Maíz (Receta de la Casa), Queso Parmesano. Acompañado de neste",
+     "precio": 10991,
+     "foto": "img/148.jpg",
+     "antes": 13990,
+     "dias": [
+      "friday"
+     ]
+    },
+    {
+     "id": 149,
+     "nombre": "Promo del dia Pepi Lima",
+     "desc": "30cm de pan🥖, 300gr de Pollo, ketchup, mayo, Queso Parmesano. Acompañado de Nestea",
+     "precio": 10991,
+     "foto": "img/149.jpg",
+     "antes": 12490,
+     "dias": [
+      "thursday"
+     ]
+    },
+    {
+     "id": 150,
+     "nombre": "Promo del dia NEW YORK",
+     "desc": "30cm de pan🥖, 300gr de Pollo,Peperoni y queso Parmesano",
+     "precio": 10991,
+     "foto": "img/150.jpg",
+     "antes": 13990,
+     "dias": [
+      "wednesday"
+     ]
+    },
+    {
+     "id": 192,
+     "nombre": "Pepito del dia Pepi España",
+     "desc": "30cm de pan🥖, pollo, choricillo, ketchup,mayo, Queso Parmesano",
+     "precio": 10990,
+     "foto": "img/192.jpg",
+     "antes": 12990,
+     "dias": [
+      "tuesday"
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "Entradas y acompañantes",
+   "productos": [
+    {
+     "id": 57,
+     "nombre": "Box Papas Classic queso cheddar y tocino",
+     "desc": "Crujientes papas fritas con exquisita salsa de queso cheddar derretido y topping de crispy bacón.",
+     "precio": 7990,
+     "foto": "img/57.jpg"
+    },
+    {
+     "id": 61,
+     "nombre": "Pepi Tequeños Coctel",
+     "desc": "10 Doraditos Tequeños con Jugoso Queso interno, con la Exquisita Salsa Chica Sexy.",
+     "precio": 7990,
+     "foto": "img/61.jpg"
+    },
+    {
+     "id": 157,
+     "nombre": "Tabla La Serena",
+     "desc": "Papas fritas combinadas con Camarones, cebolla caramelizada, queso derretido y champiñones",
+     "precio": 9490,
+     "foto": "img/157.jpg"
+    },
+    {
+     "id": 60,
+     "nombre": "Aros de cebolla",
+     "desc": "Dulces aros de cebolla apanados.",
+     "precio": 5490,
+     "foto": "img/60.jpg"
+    },
+    {
+     "id": 158,
+     "nombre": "Tabla Los Teques",
+     "desc": "Tequeños, Empanaditas, Aros de Cebolla y Papas fritas con queso cheddar",
+     "precio": 9490,
+     "foto": "img/158.jpg"
+    },
+    {
+     "id": 163,
+     "nombre": "4 Empanaditas Chilenas",
+     "desc": "Empanadas de queso",
+     "precio": 6990,
+     "foto": "img/163.jpg"
+    },
+    {
+     "id": 159,
+     "nombre": "Tabla Valencia",
+     "desc": "Papas fritas con lomito/filete y deditos de mozarella",
+     "precio": 12990,
+     "foto": "img/159.jpg"
+    }
+   ]
+  },
+  {
+   "nombre": "Pizzas 🍕",
+   "productos": [
+    {
+     "id": 196,
+     "nombre": "Pizza Súper",
+     "desc": "Salsa napolitana, mozzarella, jamón, salame y anchoas.",
+     "precio": 11590,
+     "foto": "img/196.jpg"
+    },
+    {
+     "id": 197,
+     "nombre": "Pizza Florencia",
+     "desc": "Salsa napolitana, mozzarella, jamón, choclo y tocino.",
+     "precio": 10690,
+     "foto": "img/197.jpg"
+    },
+    {
+     "id": 198,
+     "nombre": "Pizza Milán",
+     "desc": "Salsa napolitana, mozzarella, jamón, salame, choclo, tocino y champiñón.",
+     "precio": 12390,
+     "foto": "img/198.jpg"
+    },
+    {
+     "id": 199,
+     "nombre": "Arma tu Pizza",
+     "desc": "Desde $6.990: base de salsa napolitana y mozzarella. Agrega los ingredientes que quieras.",
+     "precio": 6990,
+     "foto": "img/199.jpg",
+     "opciones": [
+      {
+       "nombre": "Ingredientes extra pizza",
+       "ayuda": "Elige los ingredientes para tu pizza",
+       "min": 0,
+       "max": 23,
+       "items": [
+        {
+         "id": 88,
+         "nombre": "Jamón",
+         "precio": 1300
+        },
+        {
+         "id": 89,
+         "nombre": "Mozzarella",
+         "precio": 1500
+        },
+        {
+         "id": 90,
+         "nombre": "Champiñones",
+         "precio": 800
+        },
+        {
+         "id": 91,
+         "nombre": "Choclo",
+         "precio": 600
+        },
+        {
+         "id": 92,
+         "nombre": "Pepperoni",
+         "precio": 1200
+        },
+        {
+         "id": 93,
+         "nombre": "Salame",
+         "precio": 1500
+        },
+        {
+         "id": 94,
+         "nombre": "Tocino",
+         "precio": 1200
+        },
+        {
+         "id": 95,
+         "nombre": "Choricillo",
+         "precio": 800
+        },
+        {
+         "id": 96,
+         "nombre": "Anchoas",
+         "precio": 1800
+        },
+        {
+         "id": 97,
+         "nombre": "Chistorra",
+         "precio": 1700
+        },
+        {
+         "id": 98,
+         "nombre": "Chorizo ahumado",
+         "precio": 1600
+        },
+        {
+         "id": 99,
+         "nombre": "Camarones",
+         "precio": 1700
+        },
+        {
+         "id": 100,
+         "nombre": "Parmesano",
+         "precio": 1000
+        },
+        {
+         "id": 101,
+         "nombre": "Gouda",
+         "precio": 700
+        },
+        {
+         "id": 102,
+         "nombre": "Queso azul",
+         "precio": 2500
+        },
+        {
+         "id": 103,
+         "nombre": "Pollo",
+         "precio": 2000
+        },
+        {
+         "id": 104,
+         "nombre": "Filete",
+         "precio": 2500
+        },
+        {
+         "id": 105,
+         "nombre": "Aros de Cebolla",
+         "precio": 900
+        },
+        {
+         "id": 106,
+         "nombre": "Cebolla",
+         "precio": 400
+        },
+        {
+         "id": 107,
+         "nombre": "Aceitunas negras",
+         "precio": 500
+        },
+        {
+         "id": 108,
+         "nombre": "Rúcula",
+         "precio": 400
+        },
+        {
+         "id": 109,
+         "nombre": "Jamón serrano",
+         "precio": 3500
+        },
+        {
+         "id": 110,
+         "nombre": "Pimentón",
+         "precio": 600
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": 200,
+     "nombre": "Pizza Roma",
+     "desc": "Salsa napolitana, mozzarella, jamón, choclo, champiñones, cebolla, aceituna negra y pimentón.",
+     "precio": 11190,
+     "foto": "img/200.jpg"
+    },
+    {
+     "id": 201,
+     "nombre": "Pizza Fuego Ahumado",
+     "desc": "Salsa napolitana, mozzarella y chorizo ahumado.",
+     "precio": 8590,
+     "foto": "img/201.jpg"
+    },
+    {
+     "id": 202,
+     "nombre": "Pizza Chistorra Brava",
+     "desc": "Salsa napolitana, mozzarella y chistorra.",
+     "precio": 8690,
+     "foto": "img/202.jpg"
+    },
+    {
+     "id": 203,
+     "nombre": "Pizza Mar y Tierra",
+     "desc": "Salsa napolitana, mozzarella y camarones.",
+     "precio": 8690,
+     "foto": "img/203.jpg"
+    }
+   ]
+  },
+  {
+   "nombre": "Pepitos Linea Clasica🌭",
+   "productos": [
+    {
+     "id": 181,
+     "nombre": "Pepi Lima",
+     "desc": "30cm de pan🥖, 350gr de Pollo, Mayonesa Kraft, Salsa de tomate Ketchup Heinz, Queso Parmesano.",
+     "precio": 12490,
+     "foto": "img/181.jpg"
+    },
+    {
+     "id": 182,
+     "nombre": "Pepi Lara",
+     "desc": "30cm de pan🥖, 175gr de Lomito(Filete), 175gr de Pollo, Mayonesa Kraft, Salsa de tomate Ketchup Heinz, Queso Parmesano.",
+     "precio": 13990,
+     "foto": "img/182.jpg",
+     "opciones": [
+      {
+       "nombre": "Fritos",
+       "ayuda": "Deseas agregar",
+       "min": 1,
+       "max": 1,
+       "items": [
+        {
+         "id": 16,
+         "nombre": "Papas fritas 160gr",
+         "precio": 0
+        },
+        {
+         "id": 86,
+         "nombre": "Pepi Tequeños Coctel",
+         "precio": 1000
+        },
+        {
+         "id": 87,
+         "nombre": "Pepi Aros de Cebolla",
+         "precio": 800
+        }
+       ]
+      },
+      {
+       "nombre": "Deseas agregar",
+       "ayuda": "Alguna bebida?",
+       "min": 0,
+       "max": 1,
+       "items": [
+        {
+         "id": 9,
+         "nombre": "Coca cola",
+         "precio": 2200
+        },
+        {
+         "id": 10,
+         "nombre": "Coca cola zero",
+         "precio": 2200
+        },
+        {
+         "id": 11,
+         "nombre": "Fanta",
+         "precio": 2200
+        },
+        {
+         "id": 12,
+         "nombre": "Sprite",
+         "precio": 2200
+        },
+        {
+         "id": 13,
+         "nombre": "Frescolita",
+         "precio": 2500
+        },
+        {
+         "id": 14,
+         "nombre": "Malta polar",
+         "precio": 2500
+        }
+       ]
+      },
+      {
+       "nombre": "Salsas extra",
+       "ayuda": "Para Acompañar",
+       "min": 0,
+       "max": 2,
+       "items": [
+        {
+         "id": 19,
+         "nombre": "Salsa de Ajo",
+         "precio": 1000
+        },
+        {
+         "id": 20,
+         "nombre": "Salsa de Maíz",
+         "precio": 1000
+        },
+        {
+         "id": 21,
+         "nombre": "Salsa de Tocineta",
+         "precio": 1000
+        },
+        {
+         "id": 22,
+         "nombre": "salsa Chica sexy",
+         "precio": 1000
+        },
+        {
+         "id": 23,
+         "nombre": "Salsa de Queso",
+         "precio": 1000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": 183,
+     "nombre": "Pepi Chicago",
+     "desc": "30cm de pan🥖, 150gr de Lomito(Filete), 150gr de Pollo, Tocino, Cebolla, Queso Parmesano, Salsa de Ajo (Receta de la Casa).",
+     "precio": 14490,
+     "foto": "img/183.jpg",
+     "opciones": [
+      {
+       "nombre": "Fritos",
+       "ayuda": "Deseas agregar",
+       "min": 1,
+       "max": 1,
+       "items": [
+        {
+         "id": 16,
+         "nombre": "Papas fritas 160gr",
+         "precio": 0
+        },
+        {
+         "id": 86,
+         "nombre": "Pepi Tequeños Coctel",
+         "precio": 1000
+        },
+        {
+         "id": 87,
+         "nombre": "Pepi Aros de Cebolla",
+         "precio": 800
+        }
+       ]
+      },
+      {
+       "nombre": "Deseas agregar",
+       "ayuda": "Alguna bebida?",
+       "min": 0,
+       "max": 1,
+       "items": [
+        {
+         "id": 9,
+         "nombre": "Coca cola",
+         "precio": 2200
+        },
+        {
+         "id": 10,
+         "nombre": "Coca cola zero",
+         "precio": 2200
+        },
+        {
+         "id": 11,
+         "nombre": "Fanta",
+         "precio": 2200
+        },
+        {
+         "id": 12,
+         "nombre": "Sprite",
+         "precio": 2200
+        },
+        {
+         "id": 13,
+         "nombre": "Frescolita",
+         "precio": 2500
+        },
+        {
+         "id": 14,
+         "nombre": "Malta polar",
+         "precio": 2500
+        }
+       ]
+      },
+      {
+       "nombre": "Salsas extra",
+       "ayuda": "Para Acompañar",
+       "min": 0,
+       "max": 2,
+       "items": [
+        {
+         "id": 19,
+         "nombre": "Salsa de Ajo",
+         "precio": 1000
+        },
+        {
+         "id": 20,
+         "nombre": "Salsa de Maíz",
+         "precio": 1000
+        },
+        {
+         "id": 21,
+         "nombre": "Salsa de Tocineta",
+         "precio": 1000
+        },
+        {
+         "id": 22,
+         "nombre": "salsa Chica sexy",
+         "precio": 1000
+        },
+        {
+         "id": 23,
+         "nombre": "Salsa de Queso",
+         "precio": 1000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": 184,
+     "nombre": "Pepi Pensilvania",
+     "desc": "30cm de pan🥖, 150gr de Lomito(Filete), 150gr de Pollo, Champiñón, Tocino, Queso Parmesano, Salsa de Maíz (Receta de la casa).",
+     "precio": 14990,
+     "foto": "img/184.jpg"
+    },
+    {
+     "id": 185,
+     "nombre": "Pepi Qatar",
+     "desc": "30cm de pan🥖, 150gr de Lomito(Filete), 150gr de Pollo, 150gr de Papas, Salsas Ajo (Receta de la Casa), Mayonesa Kraft, Salsa de tomate Ketchup Heinz, Mostaza, Queso Parmesano.",
+     "precio": 14490,
+     "foto": "img/185.jpg"
+    },
+    {
+     "id": 186,
+     "nombre": "Pepito España(Choripollo)",
+     "desc": "Pan Baguette 30cm, pollo, choricillo, queso parmesano, ketchup y mayo",
+     "precio": 14990,
+     "foto": "img/186.jpg"
+    },
+    {
+     "id": 187,
+     "nombre": "Pepi Puerto Rico",
+     "desc": "30cm de pan🥖, 350gr de Pollo, Queso Mozzarela, Salsa BBQ, Cebolla Caramelizada, Queso Parmesano.",
+     "precio": 15990,
+     "foto": "img/187.jpg"
+    },
+    {
+     "id": 188,
+     "nombre": "Pepi Paris",
+     "desc": "30cm de pan🥖, 300gr de Pollo Crispy, Queso Cheddar, Jamon, Queso Gouda, Queso Parmesano.",
+     "precio": 16490,
+     "foto": "img/188.jpg"
+    },
+    {
+     "id": 189,
+     "nombre": "Pepi Caracas",
+     "desc": "30cm de pan🥖, 150gr de Lomito(Filete), 150gr de Pollo, 100 Chuleta ahumada, Queso Parmesano, Mayonesa Kraft, Salsa de tomate Ketchup Heinz.",
+     "precio": 16990,
+     "foto": "img/189.jpg"
+    },
+    {
+     "id": 190,
+     "nombre": "Pepi Mexico",
+     "desc": "30cm de pan🥖, 150gr de Lomito(Filete), 150gr de Pollo, Pimenton, Cebolla, Natilla, Queso Parmesano, Queso  gouda rallado",
+     "precio": 16990,
+     "foto": "img/190.jpg"
+    }
+   ]
+  },
+  {
+   "nombre": "Pepitos Linea Premium👑",
+   "productos": [
+    {
+     "id": 194,
+     "nombre": "Pepito Maracucho",
+     "desc": "150g de lomito y 150 de pollo, queso frito, queos parmesano, tocineta, lechuga, tomate, ketchup, mayo",
+     "precio": 15990,
+     "foto": "img/194.jpg"
+    },
+    {
+     "id": 104,
+     "nombre": "Pepi New York",
+     "desc": "30cm de pan🥖, 150gr de Lomito(Filete), 150gr de Pollo, Pepperoni, Queso Mozarella, Queso Parmesano.",
+     "precio": 15990,
+     "foto": "img/104.jpg"
+    },
+    {
+     "id": 106,
+     "nombre": "Pepi Tijuana",
+     "desc": "30cm de pan🥖, 150gr de Lomito(Filete), 150gr de Pollo, Chitorra, Queso Mozarella, Queso Parmesano.",
+     "precio": 16490,
+     "foto": "img/106.jpg"
+    },
+    {
+     "id": 108,
+     "nombre": "Pepi Viña del Mar",
+     "desc": "30cm de pan🥖, 150gr de Lomito(Filete), 150gr de Pollo, Camarón, Queso Mozarella, Queso Parmesano.",
+     "precio": 15990,
+     "foto": "img/108.jpg"
+    },
+    {
+     "id": 122,
+     "nombre": "Pepi Roma",
+     "desc": "30cm de pan🥖, 150gr de Lomito(Filete), 150gr de Pollo, Salsa Napolitana, Queso Mozarella, Maíz, Pimentón, Cebolla, Aceitunas Negras",
+     "precio": 16490,
+     "foto": "img/122.jpg",
+     "opciones": [
+      {
+       "nombre": "Deseas agregar",
+       "ayuda": "Alguna bebida?",
+       "min": 0,
+       "max": 1,
+       "items": [
+        {
+         "id": 9,
+         "nombre": "Coca cola",
+         "precio": 2200
+        },
+        {
+         "id": 10,
+         "nombre": "Coca cola zero",
+         "precio": 2200
+        },
+        {
+         "id": 11,
+         "nombre": "Fanta",
+         "precio": 2200
+        },
+        {
+         "id": 12,
+         "nombre": "Sprite",
+         "precio": 2200
+        },
+        {
+         "id": 13,
+         "nombre": "Frescolita",
+         "precio": 2500
+        },
+        {
+         "id": 14,
+         "nombre": "Malta polar",
+         "precio": 2500
+        }
+       ]
+      },
+      {
+       "nombre": "Fritos",
+       "ayuda": "Deseas agregar",
+       "min": 1,
+       "max": 1,
+       "items": [
+        {
+         "id": 16,
+         "nombre": "Papas fritas 160gr",
+         "precio": 0
+        },
+        {
+         "id": 86,
+         "nombre": "Pepi Tequeños Coctel",
+         "precio": 1000
+        },
+        {
+         "id": 87,
+         "nombre": "Pepi Aros de Cebolla",
+         "precio": 800
+        }
+       ]
+      },
+      {
+       "nombre": "Salsas extra",
+       "ayuda": "Para Acompañar",
+       "min": 0,
+       "max": 2,
+       "items": [
+        {
+         "id": 19,
+         "nombre": "Salsa de Ajo",
+         "precio": 1000
+        },
+        {
+         "id": 20,
+         "nombre": "Salsa de Maíz",
+         "precio": 1000
+        },
+        {
+         "id": 21,
+         "nombre": "Salsa de Tocineta",
+         "precio": 1000
+        },
+        {
+         "id": 22,
+         "nombre": "salsa Chica sexy",
+         "precio": 1000
+        },
+        {
+         "id": 23,
+         "nombre": "Salsa de Queso",
+         "precio": 1000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": 193,
+     "nombre": "Pepi Sidney",
+     "desc": "30cm de pan🥖, 350gr de Lomito (Filete), Mayonesa Kraft, Salsa de tomate Ketchup Heinz, Queso Parmesano.",
+     "precio": 15990,
+     "foto": "img/193.jpg"
+    },
+    {
+     "id": 110,
+     "nombre": "Pepi Italia",
+     "desc": "30cm de pan🥖, 150gr de Lomito(Filete), 150gr de Pollo,  Queso Mozarella, Queso gouda, Queso Cheddar, Queso Parmesano.",
+     "precio": 15990,
+     "foto": "img/110.jpg"
+    },
+    {
+     "id": 111,
+     "nombre": "Pepi Medellin",
+     "desc": "30cm de pan🥖, 150gr de Lomito(Filete), 150gr de Pollo, Maíz, Tocino, Queso Mozarella, Salsas Maíz (Receta de la Casa), Queso Parmesano.",
+     "precio": 15990,
+     "foto": "img/111.jpg"
+    },
+    {
+     "id": 112,
+     "nombre": "Pepi California",
+     "desc": "30cm de pan🥖, 150gr de Lomito(Filete), 150gr de Pollo, Maíz, Tocino, champiñon, Queso Mozarella, Salsas Maíz (Receta de la Casa), Queso Parmesano.",
+     "precio": 16490,
+     "foto": "img/112.jpg"
+    },
+    {
+     "id": 113,
+     "nombre": "Pepi Suiza",
+     "desc": "30cm de pan🥖, 150gr de Lomito(Filete), 150gr de Pollo, Maiz, Tocino, Queso Mozarella, Salsas de Maiz (Receta de la Casa), Queso Parmesano.",
+     "precio": 15990,
+     "foto": "img/113.jpg"
+    },
+    {
+     "id": 116,
+     "nombre": "Pepi Buenos Aires",
+     "desc": "30cm de pan🥖, 300gr de Lomito(Filete), 100gr de Chorizo, Queso Parmesano, Mayonesa Kraft, Salsa de tomate Ketchup Heinz.",
+     "precio": 16990,
+     "foto": "img/116.jpg"
+    },
+    {
+     "id": 166,
+     "nombre": "Pepito Venezia",
+     "desc": "30cm de pan🥖, 150gr de Lomito(Filete), 150gr de Pollo, Queso Mozarella, Queso gouda, Queso Cheddar, Queso Parmesano, Tocino y Maiz",
+     "precio": 16990,
+     "foto": "img/166.jpg"
+    },
+    {
+     "id": 169,
+     "nombre": "Pepi Milan",
+     "desc": "30cm de pan🥖, 150gr de Lomito(Filete), 150gr de Pollo, Salame, Queso Mozarella, Queso Parmesano.",
+     "precio": 15990,
+     "foto": "img/169.jpg"
+    },
+    {
+     "id": 127,
+     "nombre": "Pepi USA",
+     "desc": "30cm de pan🥖, 150gr de Lomito(Filete), 150gr de Pollo, 100gr de Chuleta ahumada, Chorizo, Tocino, Queso Parmesano, Mayonesa Kraft, Salsa de tomate Ketchup Heinz.",
+     "precio": 17990,
+     "foto": "img/127.jpg"
+    }
+   ]
+  },
+  {
+   "nombre": "HAMBURGUESAS🍔",
+   "productos": [
+    {
+     "id": 151,
+     "nombre": "Hamburguesa Suiza",
+     "desc": "180g de carne, queso mozarella fundido con la carne combinado con trocitos de tocino y con su respectivo choclo y salsa de maiz",
+     "precio": 9490,
+     "foto": "img/151.jpg"
+    },
+    {
+     "id": 152,
+     "nombre": "Hamburguesa Lara",
+     "desc": "180g Carne y 180g de Pollo combinado con rica tocineta, doble queso cheddar, ketchup y mayo",
+     "precio": 9990,
+     "foto": "img/152.jpg"
+    },
+    {
+     "id": 153,
+     "nombre": "Hamburguesa California",
+     "desc": "180g de carne con champiñoes, maiz(choclo), salsa de maiz, crujientes trozos de tocineta y queso parmesano todo con queso mozarella gratinado sobre la hamburguesa",
+     "precio": 8490,
+     "foto": "img/153.jpg"
+    },
+    {
+     "id": 154,
+     "nombre": "Hamburguesa Puerto Rico",
+     "desc": "180g de carne combinado con rica salsa BBQ, queso cheddar, tocino, y surtidas con crujientes aros de cebolla",
+     "precio": 8490,
+     "foto": "img/154.jpg"
+    },
+    {
+     "id": 155,
+     "nombre": "Hamburguesa Caracas",
+     "desc": "180g de carne con chuleta, tocineta, doble queso cheddar, ketchup, mayonesa tomate y lechuga",
+     "precio": 9490,
+     "foto": "img/155.jpg"
+    },
+    {
+     "id": 156,
+     "nombre": "Hamburguesa Paris",
+     "desc": "170g de  pollo crispy  fresco ,  tomate, lechuga acompañado de  tocineta, y queso cheddar,",
+     "precio": 8990,
+     "foto": "img/156.jpg"
+    },
+    {
+     "id": 173,
+     "nombre": "Hamburguesa Barinas(Llanera)",
+     "desc": "180g de Carne, Porcion grande de queso de mano,",
+     "precio": 9490,
+     "foto": "img/173.jpg"
+    },
+    {
+     "id": 195,
+     "nombre": "Hamburguesa Maracucha Triple",
+     "desc": "Carné vacuno 180 gr \nChuleta 70 gr\nMilanesa de pollo 150 gr \n2 tiras de queso llanero frito de 80gr cada uno\nTocineta \nQueso cheddar\nTomate\nLechuga \nPapas fritas",
+     "precio": 13990,
+     "foto": "img/195.jpg"
+    }
+   ]
+  },
+  {
+   "nombre": "Pepi Box",
+   "productos": [
+    {
+     "id": 168,
+     "nombre": "Megabox (Pepitos seleccionados)",
+     "desc": "Mega box 2 pepitos + 2 hamburguesas  seleccionadas  ( Maracay, California, Paris, Puerto Rico) tequeños, papas Y 4 Neste",
+     "precio": 44990,
+     "foto": "img/168.jpg"
+    },
+    {
+     "id": 89,
+     "nombre": "Pepibox (Solo pepitos seleccionados)",
+     "desc": "Este trae 2 pepitos a Elección, 2 Neste,  10 Tequeños,  papas frita y 4 salsas de la casa.",
+     "precio": 33990,
+     "foto": "img/89.jpg",
+     "dias": [
+      "monday",
+      "thursday",
+      "friday",
+      "saturday",
+      "sunday"
+     ],
+     "opciones": [
+      {
+       "nombre": "Elige dos Pepitos",
+       "ayuda": "",
+       "min": 2,
+       "max": 2,
+       "items": [
+        {
+         "id": 37,
+         "nombre": "Pepi Lara",
+         "precio": 0
+        },
+        {
+         "id": 39,
+         "nombre": "Pepi Lima",
+         "precio": 0
+        },
+        {
+         "id": 41,
+         "nombre": "Pepi Puerto Rico",
+         "precio": 0
+        },
+        {
+         "id": 69,
+         "nombre": "Pepi Qatar",
+         "precio": 0
+        },
+        {
+         "id": 70,
+         "nombre": "Pepi Mexico",
+         "precio": 0
+        },
+        {
+         "id": 42,
+         "nombre": "Pepi Paris",
+         "precio": 0
+        },
+        {
+         "id": 71,
+         "nombre": "Pepi Texas",
+         "precio": 0
+        },
+        {
+         "id": 72,
+         "nombre": "Pepi Caracas",
+         "precio": 0
+        },
+        {
+         "id": 59,
+         "nombre": "Pepi Pensilvania",
+         "precio": 0
+        },
+        {
+         "id": 61,
+         "nombre": "Pepi Chicago",
+         "precio": 0
+        },
+        {
+         "id": 74,
+         "nombre": "Pepi Roma",
+         "precio": 2000
+        },
+        {
+         "id": 75,
+         "nombre": "Pepi California",
+         "precio": 2000
+        },
+        {
+         "id": 73,
+         "nombre": "Pepi New York",
+         "precio": 2000
+        },
+        {
+         "id": 76,
+         "nombre": "Pepi Medellin",
+         "precio": 2000
+        },
+        {
+         "id": 77,
+         "nombre": "Pepi Suiza",
+         "precio": 2000
+        },
+        {
+         "id": 78,
+         "nombre": "Pepi Italia",
+         "precio": 2000
+        },
+        {
+         "id": 79,
+         "nombre": "Pepito Sidney",
+         "precio": 2000
+        },
+        {
+         "id": 80,
+         "nombre": "Pepi Buenos Aires",
+         "precio": 2000
+        },
+        {
+         "id": 81,
+         "nombre": "Pepi USA",
+         "precio": 2000
+        },
+        {
+         "id": 82,
+         "nombre": "Pepi Tijuana",
+         "precio": 2000
+        },
+        {
+         "id": 83,
+         "nombre": "Pepi Viña del Mar",
+         "precio": 2000
+        },
+        {
+         "id": 84,
+         "nombre": "Pepi Milan",
+         "precio": 2000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": 129,
+     "nombre": "Box Papas Classic queso cheddar y tocino",
+     "desc": "Crujientes papas fritas con exquisita salsa de queso cheddar derretido y topping de crispy bacón.",
+     "precio": 6990,
+     "foto": "img/129.jpg"
+    },
+    {
+     "id": 131,
+     "nombre": "Box de Papas Classic Queso Cheddar",
+     "desc": "Crujientes papas fritas con exquisita salsa de queso cheddar derretido",
+     "precio": 4900,
+     "foto": ""
+    },
+    {
+     "id": 135,
+     "nombre": "Box de Papas Classic Queso Parmesano",
+     "desc": "Crujientes papas fritas con exquisito Queso Parmesano, ketchup Y , mayo",
+     "precio": 5200,
+     "foto": ""
+    }
+   ]
+  },
+  {
+   "nombre": "Pepi Promo",
+   "productos": [
+    {
+     "id": 145,
+     "nombre": "PROMO Pepibox (Pepitos seleccionados)",
+     "desc": "Este trae 2 pepitos a Elección  linea tradicional, 2 neste , 10 Tequeños, papas frita y 4 salsas de la casa.",
+     "precio": 28990,
+     "foto": "img/145.jpg",
+     "antes": 33990,
+     "dias": [
+      "monday",
+      "tuesday",
+      "wednesday",
+      "thursday"
+     ],
+     "opciones": [
+      {
+       "nombre": "Elige dos Pepitos",
+       "ayuda": "",
+       "min": 2,
+       "max": 2,
+       "items": [
+        {
+         "id": 37,
+         "nombre": "Pepi Lara",
+         "precio": 0
+        },
+        {
+         "id": 39,
+         "nombre": "Pepi Lima",
+         "precio": 0
+        },
+        {
+         "id": 41,
+         "nombre": "Pepi Puerto Rico",
+         "precio": 0
+        },
+        {
+         "id": 69,
+         "nombre": "Pepi Qatar",
+         "precio": 0
+        },
+        {
+         "id": 70,
+         "nombre": "Pepi Mexico",
+         "precio": 0
+        },
+        {
+         "id": 42,
+         "nombre": "Pepi Paris",
+         "precio": 0
+        },
+        {
+         "id": 71,
+         "nombre": "Pepi Texas",
+         "precio": 0
+        },
+        {
+         "id": 72,
+         "nombre": "Pepi Caracas",
+         "precio": 0
+        },
+        {
+         "id": 59,
+         "nombre": "Pepi Pensilvania",
+         "precio": 0
+        },
+        {
+         "id": 61,
+         "nombre": "Pepi Chicago",
+         "precio": 0
+        },
+        {
+         "id": 74,
+         "nombre": "Pepi Roma",
+         "precio": 2000
+        },
+        {
+         "id": 75,
+         "nombre": "Pepi California",
+         "precio": 2000
+        },
+        {
+         "id": 73,
+         "nombre": "Pepi New York",
+         "precio": 2000
+        },
+        {
+         "id": 76,
+         "nombre": "Pepi Medellin",
+         "precio": 2000
+        },
+        {
+         "id": 77,
+         "nombre": "Pepi Suiza",
+         "precio": 2000
+        },
+        {
+         "id": 78,
+         "nombre": "Pepi Italia",
+         "precio": 2000
+        },
+        {
+         "id": 79,
+         "nombre": "Pepito Sidney",
+         "precio": 2000
+        },
+        {
+         "id": 80,
+         "nombre": "Pepi Buenos Aires",
+         "precio": 2000
+        },
+        {
+         "id": 81,
+         "nombre": "Pepi USA",
+         "precio": 2000
+        },
+        {
+         "id": 82,
+         "nombre": "Pepi Tijuana",
+         "precio": 2000
+        },
+        {
+         "id": 83,
+         "nombre": "Pepi Viña del Mar",
+         "precio": 2000
+        },
+        {
+         "id": 84,
+         "nombre": "Pepi Milan",
+         "precio": 2000
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "Platos para grupos",
+   "productos": [
+    {
+     "id": 160,
+     "nombre": "Parilla para dos personas",
+     "desc": "200g Lomito/Filete, 200g pollo, 100g chorizo,  ensalada cesar y papas fritas",
+     "precio": 22990,
+     "foto": "img/160.jpg"
+    },
+    {
+     "id": 161,
+     "nombre": "Chorillana",
+     "desc": "150g de Filete/Lomito, 150g de pollo,  400g papas, 1 huevo frito",
+     "precio": 12490,
+     "foto": "img/161.jpg"
+    },
+    {
+     "id": 162,
+     "nombre": "Chorrilana XL para 3-4 personas",
+     "desc": "Filete, Pollo, Huevo y papas fritas",
+     "precio": 16990,
+     "foto": "img/162.jpg"
+    },
+    {
+     "id": 177,
+     "nombre": "Club House",
+     "desc": "Pan de Molde, 300g pollo, tocino, tomate, lechuga, huevo, papa frita, ketchup, mayo y parmesano",
+     "precio": 16490,
+     "foto": "img/177.jpg"
+    }
+   ]
+  },
+  {
+   "nombre": "Bebidas 🥤",
+   "productos": [
+    {
+     "id": 63,
+     "nombre": "Coca cola",
+     "desc": "Lata 355ml.",
+     "precio": 2200,
+     "foto": "img/63.jpg"
+    },
+    {
+     "id": 65,
+     "nombre": "Fanta",
+     "desc": "Lata 355ml",
+     "precio": 2200,
+     "foto": "img/65.jpg"
+    },
+    {
+     "id": 66,
+     "nombre": "Sprite",
+     "desc": "Lata 355ml",
+     "precio": 2200,
+     "foto": "img/66.jpg"
+    },
+    {
+     "id": 67,
+     "nombre": "Frescolita",
+     "desc": "Lata 355ml",
+     "precio": 2500,
+     "foto": "img/67.jpg"
+    },
+    {
+     "id": 68,
+     "nombre": "Malta polar",
+     "desc": "Lata 355ml",
+     "precio": 2500,
+     "foto": "img/68.jpg"
+    },
+    {
+     "id": 73,
+     "nombre": "Papelón de limón",
+     "desc": "",
+     "precio": 2500,
+     "foto": "img/73.jpg"
+    }
+   ]
+  },
+  {
+   "nombre": "Salsas 🥫",
+   "productos": [
+    {
+     "id": 74,
+     "nombre": "Ajo",
+     "desc": "",
+     "precio": 1000,
+     "foto": "img/74.jpg"
+    },
+    {
+     "id": 75,
+     "nombre": "Maíz",
+     "desc": "",
+     "precio": 1000,
+     "foto": "img/75.jpg"
+    },
+    {
+     "id": 76,
+     "nombre": "Tocino",
+     "desc": "",
+     "precio": 1000,
+     "foto": "img/76.jpg"
+    },
+    {
+     "id": 77,
+     "nombre": "Queso",
+     "desc": "",
+     "precio": 1000,
+     "foto": "img/77.jpg"
+    },
+    {
+     "id": 78,
+     "nombre": "Chica sexy",
+     "desc": "La chica mas sexy que te puedas imaginar. es el sabor de nuestra salsa.",
+     "precio": 1000,
+     "foto": "img/78.jpg"
+    },
+    {
+     "id": 79,
+     "nombre": "Ketchup",
+     "desc": "",
+     "precio": 600,
+     "foto": "img/79.jpg"
+    },
+    {
+     "id": 80,
+     "nombre": "Mayonesa",
+     "desc": "",
+     "precio": 600,
+     "foto": "img/80.jpg"
+    }
+   ]
+  },
+  {
+   "nombre": "Postres",
+   "productos": [
+    {
+     "id": 164,
+     "nombre": "5 Tequeños de Nutella",
+     "desc": "Tequeños rellenos de rica nutella",
+     "precio": 5990,
+     "foto": "img/164.jpg"
+    },
+    {
+     "id": 165,
+     "nombre": "10 Tequeños de Nutella",
+     "desc": "Teuqeños relleno de nutella",
+     "precio": 9990,
+     "foto": "img/165.jpg"
+    }
+   ]
+  }
+ ]
+}

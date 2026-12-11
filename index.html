@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Pepitería · Los mejores pepitos de Chile</title>
+<meta name="description" content="Pepitos, hamburguesas y pizzas. Pide en línea para retiro o delivery. Santa Rosa 1975, Santiago.">
+<link rel="icon" href="img/logo.png">
+<style>
+:root { --negro:#090909; --amarillo:#f8e71c; --fondo:#f6f4ee; --tinta:#1b1b1b; --gris:#6b6b6b; --radio:14px; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+html { scroll-behavior:smooth; scroll-padding-top:8.5rem; }
+body { margin:0; font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--tinta); background:var(--fondo); }
+button, input, textarea { font:inherit; }
+button { cursor:pointer; }
+:focus-visible { outline:3px solid #1a73e8; outline-offset:2px; }
+
+.portada { background:var(--negro); color:#fff; padding:1.5rem 1rem; display:flex; gap:1rem; align-items:center; justify-content:center; text-align:left; }
+.portada img { width:96px; height:96px; border-radius:50%; }
+.portada h1 { margin:0; font-size:1.7rem; }
+.portada p { margin:.2rem 0 0; color:#d8d8d8; font-size:.95rem; }
+.portada a { color:var(--amarillo); }
+
+.barra { position:sticky; top:0; z-index:5; background:var(--negro); padding:.6rem 1rem; box-shadow:0 2px 8px #0004; }
+.barra > div { max-width:1100px; margin:auto; }
+#buscar { width:100%; padding:.6rem .9rem; border-radius:999px; border:0; }
+#categorias { display:flex; gap:.5rem; overflow-x:auto; margin-top:.6rem; scrollbar-width:none; }
+#categorias a { flex:none; color:#fff; text-decoration:none; padding:.35rem .8rem; border:1px solid #555; border-radius:999px; font-size:.9rem; }
+#categorias a:hover { border-color:var(--amarillo); color:var(--amarillo); }
+
+main { max-width:1100px; margin:auto; padding:1rem 1rem 6rem; }
+#aviso { padding:1rem; border-radius:var(--radio); background:#fff; border-left:6px solid var(--amarillo); margin-bottom:1rem; }
+section h2 { margin:1.6rem 0 .8rem; font-size:1.35rem; }
+.rejilla { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1rem; }
+.tarjeta { background:#fff; border-radius:var(--radio); overflow:hidden; display:flex; box-shadow:0 1px 4px #0001; }
+.tarjeta img, .sinfoto { width:120px; height:auto; min-height:120px; align-self:stretch; object-fit:cover; flex:none; background:#eee; }
+.tarjeta div { padding:.7rem .8rem; display:flex; flex-direction:column; flex:1; min-width:0; }
+.tarjeta h3 { margin:0; font-size:1rem; }
+.tarjeta p { margin:.25rem 0 .5rem; color:var(--gris); font-size:.85rem; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.pie { margin-top:auto; display:flex; align-items:center; justify-content:space-between; gap:.5rem; flex-wrap:wrap; }
+.precio { font-weight:700; }
+s { color:var(--gris); font-weight:400; font-size:.85rem; margin-left:.3rem; }
+.boton { background:var(--amarillo); color:var(--negro); border:0; border-radius:999px; padding:.45rem .95rem; font-weight:700; }
+.boton:hover { filter:brightness(.93); }
+.boton:disabled { opacity:.5; cursor:wait; }
+#vacio { color:var(--gris); text-align:center; padding:3rem 0; }
+
+#abrir { position:fixed; right:1rem; bottom:1rem; z-index:6; padding:.8rem 1.3rem; font-size:1.05rem; box-shadow:0 4px 14px #0005; }
+
+dialog { border:0; border-radius:var(--radio); padding:0; width:min(520px,100vw - 1.5rem); max-height:92vh; color:inherit; }
+dialog::backdrop { background:#000a; }
+dialog form { padding:1.1rem; }
+dialog h2 { margin:0 2rem .3rem 0; font-size:1.25rem; }
+.cerrar { position:absolute; top:.5rem; right:.5rem; background:none; border:0; font-size:1.5rem; line-height:1; padding:.3rem .6rem; }
+fieldset { border:1px solid #ddd; border-radius:10px; margin:.8rem 0; padding:.5rem .8rem; }
+legend { font-weight:700; padding:0 .3rem; }
+legend small, .ayuda { font-weight:400; color:var(--gris); }
+.opcion { display:flex; align-items:center; gap:.6rem; padding:.3rem 0; }
+.opcion span { flex:1; }
+.opcion input[type=number] { width:3.6rem; padding:.2rem .3rem; }
+.error { color:#b00020; font-weight:600; min-height:1.3em; margin:.4rem 0; }
+.linea { display:flex; gap:.6rem; align-items:flex-start; padding:.6rem 0; border-bottom:1px solid #eee; }
+.linea > span { flex:1; }
+.linea small { display:block; color:var(--gris); }
+.cant { display:flex; align-items:center; gap:.4rem; }
+.cant button { width:1.9rem; height:1.9rem; border-radius:50%; border:1px solid #bbb; background:#fff; }
+.campo { display:block; margin:.6rem 0; }
+.campo input, .campo textarea { display:block; width:100%; padding:.5rem .6rem; border:1px solid #bbb; border-radius:8px; margin-top:.2rem; }
+.totales { margin:.8rem 0; }
+.totales div { display:flex; justify-content:space-between; }
+.totales .total { font-weight:700; font-size:1.15rem; }
+.ancho { width:100%; padding:.75rem; font-size:1.05rem; }
+
+footer { background:var(--negro); color:#d8d8d8; text-align:center; padding:1.5rem 1rem 5rem; font-size:.9rem; }
+footer a { color:var(--amarillo); }
+</style>
+</head>
+<body>
+
+<header class="portada">
+  <img src="img/logo.png" alt="La Pepitería Gourmet" width="96" height="96">
+  <div>
+    <h1>La Pepitería</h1>
+    <p id="lema"></p>
+  </div>
+</header>
+
+<nav class="barra" aria-label="Categorías">
+  <div>
+    <input id="buscar" type="search" placeholder="Buscar en la carta…" aria-label="Buscar en la carta">
+    <div id="categorias"></div>
+  </div>
+</nav>
+
+<main>
+  <div id="aviso" role="status" hidden></div>
+  <div id="carta" aria-live="polite">Cargando la carta…</div>
+  <p id="vacio" hidden>No encontramos nada con esa búsqueda.</p>
+</main>
+
+<button id="abrir" class="boton" hidden></button>
+
+<dialog id="producto" aria-labelledby="p-nombre">
+  <form method="dialog">
+    <button type="button" class="cerrar" aria-label="Cerrar" onclick="producto.close('')">×</button>
+    <h2 id="p-nombre"></h2>
+    <p class="ayuda" id="p-desc"></p>
+    <div id="p-opciones"></div>
+    <p class="error" id="p-error" role="alert"></p>
+    <button class="boton ancho" id="p-agregar" value="agregar"></button>
+  </form>
+</dialog>
+
+<dialog id="carrito" aria-labelledby="c-titulo">
+  <form id="pedido">
+    <button type="button" class="cerrar" aria-label="Cerrar" onclick="carrito.close()">×</button>
+    <h2 id="c-titulo">Tu pedido</h2>
+    <div id="lineas"></div>
+    <fieldset>
+      <legend>¿Cómo lo quieres?</legend>
+      <label class="opcion"><input type="radio" name="entrega" value="retiro" checked> <span>Retiro en tienda</span></label>
+      <label class="opcion"><input type="radio" name="entrega" value="delivery"> <span>Delivery <small id="c-despacho" class="ayuda"></small></span></label>
+    </fieldset>
+    <label class="campo" id="c-direccion" hidden>Dirección de entrega
+      <input name="direccion" autocomplete="street-address" maxlength="200"></label>
+    <label class="campo">Nombre
+      <input name="nombre" autocomplete="name" maxlength="80" required></label>
+    <label class="campo">Teléfono
+      <input name="telefono" type="tel" autocomplete="tel" maxlength="20" required></label>
+    <label class="campo">Nota para la cocina (opcional)
+      <textarea name="nota" rows="2" maxlength="300"></textarea></label>
+    <div class="totales" id="totales"></div>
+    <p class="error" id="c-error" role="alert"></p>
+    <button class="boton ancho" id="pagar">Pagar</button>
+  </form>
+</dialog>
+
+<footer id="pie"></footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const plata = n => '$' + n.toLocaleString('es-CL');
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const hoy = new Date().toLocaleDateString('en-US', { weekday: 'long', timeZone: 'America/Santiago' }).toLowerCase();
+
+let productos = {};   // id → producto
+let despacho = 0;
+let carro = JSON.parse(localStorage.getItem('carro') || '[]');   // [{id, cant, ops}]
+let actual = null;    // producto abierto en el diálogo
+
+const extrasDe = (p, ops) => (p.opciones || []).flatMap((g, i) =>
+  g.items.filter(it => ops[i]?.[it.id]).map(it => ({ ...it, q: ops[i][it.id] })));
+const unitario = (p, ops) => p.precio + extrasDe(p, ops).reduce((s, e) => s + e.precio * e.q, 0);
+const subtotal = () => carro.reduce((s, l) => s + unitario(productos[l.id], l.ops) * l.cant, 0);
+
+function pintarCarta(catalogo) {
+  const visibles = catalogo.categorias
+    .map(c => ({ ...c, productos: c.productos.filter(p => !p.dias || p.dias.includes(hoy)) }))
+    .filter(c => c.productos.length);
+  $('categorias').innerHTML = visibles.map((c, i) => `<a href="#cat${i}">${esc(c.nombre)}</a>`).join('');
+  $('carta').innerHTML = visibles.map((c, i) => `
+    <section id="cat${i}"><h2>${esc(c.nombre)}</h2><div class="rejilla">${c.productos.map(p => `
+      <article class="tarjeta" data-texto="${esc((p.nombre + ' ' + p.desc).toLowerCase())}">
+        ${p.foto ? `<img src="${esc(p.foto)}" alt="" loading="lazy" width="120" height="120">` : '<span class="sinfoto"></span>'}
+        <div><h3>${esc(p.nombre)}</h3><p>${esc(p.desc)}</p>
+          <span class="pie"><span class="precio">${plata(p.precio)}${p.antes ? `<s>${plata(p.antes)}</s>` : ''}</span>
+          <button class="boton" data-id="${p.id}" aria-label="Agregar ${esc(p.nombre)}">Agregar</button></span>
+        </div>
+      </article>`).join('')}</div></section>`).join('');
+}
+
+function abrirProducto(p) {
+  actual = p;
+  $('p-nombre').textContent = p.nombre;
+  $('p-desc').textContent = p.desc;
+  $('p-error').textContent = '';
+  $('p-opciones').innerHTML = p.opciones.map((g, i) => {
+    const regla = g.min === g.max ? `Elige ${g.min}` : g.min ? `Elige de ${g.min} a ${g.max}` : `Opcional, hasta ${g.max}`;
+    const fila = (it, control) => `<label class="opcion">${control}<span>${esc(it.nombre)}</span>${it.precio ? '+' + plata(it.precio) : ''}</label>`;
+    const items = g.max === 1
+      ? (g.min ? '' : fila({ nombre: 'Nada' }, `<input type="radio" name="g${i}" value="" checked>`)) +
+        g.items.map((it, n) => fila(it, `<input type="radio" name="g${i}" value="${it.id}" ${g.min && !n ? 'checked' : ''}>`)).join('')
+      : g.items.map(it => fila(it, `<input type="number" data-g="${i}" data-item="${it.id}" min="0" max="${g.max}" value="0" inputmode="numeric" aria-label="Cantidad de ${esc(it.nombre)}">`)).join('');
+    return `<fieldset><legend>${esc(g.nombre)} <small>${regla}</small></legend>${items}</fieldset>`;
+  }).join('');
+  precioDialogo();
+  $('producto').showModal();
+}
+
+function opcionesElegidas() {
+  return actual.opciones.map((g, i) => {
+    const elegida = {};
+    if (g.max === 1) {
+      const id = $('producto').querySelector(`[name=g${i}]:checked`)?.value;
+      if (id) elegida[id] = 1;
+    } else {
+      $('producto').querySelectorAll(`[data-g="${i}"]`).forEach(inp => {
+        const q = Math.max(0, parseInt(inp.value) || 0);
+        if (q) elegida[inp.dataset.item] = q;
+      });
+    }
+    return elegida;
+  });
+}
+
+function precioDialogo() {
+  $('p-agregar').textContent = 'Agregar · ' + plata(unitario(actual, opcionesElegidas()));
+}
+
+function agregar(id, ops = []) {
+  const clave = JSON.stringify(ops);
+  const igual = carro.find(l => l.id === id && JSON.stringify(l.ops) === clave);
+  if (igual) igual.cant++; else carro.push({ id, cant: 1, ops });
+  guardar();
+}
+
+function guardar() {
+  carro = carro.filter(l => l.cant > 0 && productos[l.id]);
+  localStorage.setItem('carro', JSON.stringify(carro));
+  const n = carro.reduce((s, l) => s + l.cant, 0);
+  $('abrir').hidden = !n;
+  $('abrir').textContent = `Ver pedido (${n}) · ${plata(subtotal())}`;
+  pintarCarrito();
+}
+
+function pintarCarrito() {
+  if (!carro.length) carrito.close();
+  $('lineas').innerHTML = carro.map((l, i) => {
+    const p = productos[l.id];
+    const extras = extrasDe(p, l.ops).map(e => (e.q > 1 ? e.q + '× ' : '') + e.nombre).join(', ');
+    return `<div class="linea"><span>${esc(p.nombre)}<small>${esc(extras)}</small><b>${plata(unitario(p, l.ops) * l.cant)}</b></span>
+      <span class="cant"><button type="button" data-i="${i}" data-d="-1" aria-label="Quitar uno de ${esc(p.nombre)}">−</button>
+      ${l.cant}<button type="button" data-i="${i}" data-d="1" aria-label="Agregar uno de ${esc(p.nombre)}">+</button></span></div>`;
+  }).join('');
+  const delivery = $('pedido').entrega.value === 'delivery';
+  $('c-direccion').hidden = !delivery;
+  $('pedido').direccion.required = delivery;
+  const total = subtotal() + (delivery ? despacho : 0);
+  $('totales').innerHTML = `<div><span>Productos</span><span>${plata(subtotal())}</span></div>` +
+    (delivery ? `<div><span>Despacho</span><span>${plata(despacho)}</span></div>` : '') +
+    `<div class="total"><span>Total</span><span>${plata(total)}</span></div>`;
+  $('pagar').textContent = 'Pagar ' + plata(total);
+}
+
+// ── eventos ──
+$('carta').addEventListener('click', e => {
+  const id = Number(e.target.dataset.id);
+  if (!id) return;
+  const p = productos[id];
+  if (p.opciones) abrirProducto(p); else agregar(id);
+});
+
+$('buscar').addEventListener('input', e => {
+  const q = e.target.value.trim().toLowerCase();
+  let alguno = false;
+  document.querySelectorAll('#carta section').forEach(sec => {
+    let n = 0;
+    sec.querySelectorAll('.tarjeta').forEach(t => { t.hidden = !t.dataset.texto.includes(q); n += !t.hidden; });
+    sec.hidden = !n;
+    alguno ||= n > 0;
+  });
+  $('vacio').hidden = alguno;
+});
+
+$('p-opciones').addEventListener('input', precioDialogo);
+$('p-agregar').addEventListener('click', e => {
+  const ops = opcionesElegidas();
+  const mal = actual.opciones.find((g, i) => {
+    const n = Object.values(ops[i]).reduce((s, q) => s + q, 0);
+    return n < g.min || n > g.max;
+  });
+  if (mal) {
+    e.preventDefault();
+    $('p-error').textContent = mal.min === mal.max
+      ? `En «${mal.nombre}» elige ${mal.min}.`
+      : `En «${mal.nombre}» elige entre ${mal.min} y ${mal.max}.`;
+  }
+  else agregar(actual.id, ops);   // el formulario method=dialog cierra solo
+});
+
+$('abrir').addEventListener('click', () => { $('c-error').textContent = ''; pintarCarrito(); carrito.showModal(); });
+$('lineas').addEventListener('click', e => {
+  const { i, d } = e.target.dataset;
+  if (i === undefined) return;
+  carro[i].cant += Number(d);
+  guardar();
+});
+$('pedido').addEventListener('change', pintarCarrito);
+
+$('pedido').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target;
+  $('pagar').disabled = true;
+  $('c-error').textContent = '';
+  try {
+    const r = await fetch('/api/index', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        lineas: carro, nombre: f.nombre.value, telefono: f.telefono.value,
+        entrega: f.entrega.value, direccion: f.direccion.value, nota: f.nota.value,
+      }),
+    });
+    const datos = await r.json().catch(() => ({}));   // sin servidor (demo) no llega JSON
+    if (!r.ok || !datos.url) throw new Error(datos.error || 'Esta es una demostración: el pago en línea todavía no está activo.');
+    location.href = datos.url;   // a pagar en Mercado Pago
+  } catch (error) {
+    $('c-error').textContent = error.message || 'No pudimos enviar el pedido. Intenta de nuevo.';
+    $('pagar').disabled = false;
+  }
+});
+
+// ── arranque ──
+fetch('catalogo.json').then(r => r.json()).then(catalogo => {
+  const n = catalogo.negocio;
+  despacho = n.despacho;
+  catalogo.categorias.forEach(c => c.productos.forEach(p => productos[p.id] = p));
+  $('lema').innerHTML = `${esc(n.lema)}<br>${esc(n.direccion)} · ${esc(n.horario)}`;
+  $('c-despacho').textContent = '+' + plata(despacho);
+  const wa = n.telefono.replace(/\D/g, '');
+  $('pie').innerHTML = `<p><b>${esc(n.nombre)}</b> · ${esc(n.direccion)}<br>${esc(n.horario)}</p>
+    <p><a href="https://wa.me/${wa}">WhatsApp ${esc(n.telefono)}</a> · <a href="${esc(n.instagram)}">Instagram</a> · <a href="mailto:${esc(n.email)}">${esc(n.email)}</a></p>`;
+  pintarCarta(catalogo);
+
+  const vuelta = new URLSearchParams(location.search);
+  const pago = vuelta.get('pago');
+  if (pago) {
+    const numero = Number(vuelta.get('pedido')) || '';
+    $('aviso').hidden = false;
+    $('aviso').textContent = {
+      ok: `¡Listo! Recibimos el pago de tu pedido #${numero}. Ya lo estamos preparando.`,
+      pendiente: `Tu pago del pedido #${numero} está pendiente. Te avisaremos cuando se confirme.`,
+    }[pago] || 'El pago no se completó. Tu pedido sigue en el carrito para que lo intentes de nuevo.';
+    if (pago === 'ok') carro = [];
+    history.replaceState(null, '', location.pathname);
+  }
+  guardar();
+}).catch(() => { $('carta').textContent = 'No pudimos cargar la carta. Recarga la página.'; });
+</script>
+</body>
+</html>
